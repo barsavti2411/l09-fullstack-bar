@@ -51,24 +51,24 @@
   - `cloudflared` עבר את כל בדיקות ה-pre-check במצב `PASS` והתחבר ב-QUIC (`location=mrs07`, `cloudflared_tunnel_ha_connections 1`).
   - לאחר כ-4 דקות של פרסום DNS ב-Cloudflare (`104.16.230.132`, `104.16.231.132`), הכתובת הציבורית החזירה **`HTTP 200 OK`** (`CF-Ray: a6e919d3dd2ffc6b-TLV`) עם `"You are now inside my laptop"` והשעון החי **`19:31:28`**.
   - מונה הבקשות שעברו דרך הטאנל (`cloudflared_tunnel_total_requests`) עלה ל-`5`.
-  - נשמר צילום מסך אמיתי: [`screenshots/04-tunnel-open.png`](screenshots/04-tunnel-open.png).
+  - נשמר צילום מסך אמיתי: [`screens/04-tunnel-open.png`](screens/04-tunnel-open.png).
 - **לאחר סגירת הטאנל והשרת המקומי (After):**
   - תהליך `cloudflared.exe` ושרת `127.0.0.1:8080` נסגרו במלואם.
   - פנייה חוזרת לאותה כתובת בדיוק (`https://hay-offered-division-innocent.trycloudflare.com/`) החזירה **`HTTP 530` / `Error 1033 (Cloudflare Tunnel error)`** — `Ray ID: a6e91ade1dc17d9e-MRS • 2026-12-23 17:32:19 UTC`.
-  - נשמר צילום מסך אמיתי: [`screenshots/05-tunnel-closed.png`](screenshots/05-tunnel-closed.png).
+  - נשמר צילום מסך אמיתי: [`screens/05-tunnel-closed.png`](screens/05-tunnel-closed.png).
 
 ## צילומי מסך
 
 1. **אתר Pages חי במובייל (390×844, עברית RTL):**
-   ![Mobile Site](screenshots/01-mobile-site.png)
+   ![Mobile Site](screens/01-mobile-site.png)
 2. **תגובת JSON חיה מה-Worker הקבוע (`?dish=1`):**
-   ![Worker JSON](screenshots/02-worker-json.png)
+   ![Worker JSON](screens/02-worker-json.png)
 3. **כל 3 כפתורי "יש בזה אגוזים?" עובדים מול ה-Worker הקבוע:**
-   ![Working Button](screenshots/03-button-working.png)
+   ![Working Button](screens/03-button-working.png)
 4. **Quick Tunnel ציבורי פתוח (`hay-offered-division-innocent.trycloudflare.com`, `"You are now inside my laptop"` + שעון חי):**
-   ![Public Quick Tunnel Open](screenshots/04-tunnel-open.png)
+   ![Public Quick Tunnel Open](screens/04-tunnel-open.png)
 5. **אותה כתובת Quick Tunnel לאחר סגירה (HTTP 530 / Error 1033):**
-   ![Closed Tunnel](screenshots/05-tunnel-closed.png)
+   ![Closed Tunnel](screens/05-tunnel-closed.png)
 
 ## פתרון תקלות (Troubleshooting)
 
