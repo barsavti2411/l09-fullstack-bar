@@ -10,7 +10,8 @@
 4. **אוטומציה ואימות:**
    - הורדת `cloudflared.exe` רשמי ואימות SHA256.
    - בדיקות יחידה מקומיות ל-Worker ובדיקות `curl` חיות על הפריסה.
-   - בדיקת פתיחה וסגירה אמיתית של Quick Tunnel על `127.0.0.1:8080`.
+   - בדיקת פתיחה וסגירה אמיתית של Quick Tunnel ציבורי על `127.0.0.1:8080` (כולל המתנה לפרסום DNS ואימות `HTTP 200` לפני הסגירה ו-`HTTP 530 / Error 1033` לאחריה).
+   - פריסה קבועה ל-Cloudflare Worker (`l09-nuts-api-bar.bar-savti2411.workers.dev`) ול-Cloudflare Pages (`l09-site-bar.pages.dev`).
    - צילום 5 צילומי מסך אמיתיים באמצעות Google Chrome Headless ו-CDP.
 5. **תיעוד:** כתיבת `diagram.md` (Mermaid), `README.md` (קישורים חיים, פתרון תקלות, השתקפות אבטחה) ו-`.gitignore`.
 
