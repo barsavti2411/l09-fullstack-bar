@@ -1,0 +1,34 @@
+# Secrets and environment
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*secret*
+*token*
+credentials*.json
+
+# Executables and downloaded binaries
+*.exe
+*.dll
+*.msi
+bin/
+
+# Logs
+*.log
+logs/
+tunnel*.txt
+
+# Dependencies and tooling state
+node_modules/
+.wrangler/
+.cache/
+__pycache__/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

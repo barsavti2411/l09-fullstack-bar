@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בר — לימודי AI, סוכן עתידי ובודק אגוזים</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --danger-bg: #fef2f2;
+      --danger-ink: #b91c1c;
+      --danger-line: #fecaca;
+      --safe-bg: #f0fdf4;
+      --safe-ink: #15803d;
+      --safe-line: #bbf7d0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1040px);
+      margin-inline: auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 3rem 0 2.75rem;
+      border-bottom: 4px solid #60a5fa;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e0f2fe;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      color: #dbeafe;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 1.2rem;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+    .btn-primary:hover { background: #eff6ff; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .btn-check {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      margin-top: auto;
+    }
+    .btn-check:hover { background: var(--accent-dark); }
+    .btn-check:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section h2 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status-tag {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .status-tag.live {
+      background: var(--safe-bg);
+      color: var(--safe-ink);
+      border: 1px solid var(--safe-line);
+    }
+    .status-tag.planned {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #bfdbfe;
+    }
+
+    .dish-id {
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .result-box {
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-box.nuts {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: var(--danger-ink);
+    }
+    .result-box.no-nuts {
+      background: var(--safe-bg);
+      border-color: var(--safe-line);
+      color: var(--safe-ink);
+    }
+    .result-box.error {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+
+    .result-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-json {
+      margin-top: 0.55rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      header.hero { padding: 2.25rem 0 2rem; }
+      .agent-card, .card { padding: 1.1rem; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="pill">L09 · Full-Stack עם Cloudflare</div>
+      <h1>היי, אני בר — לימודי בינה מלאכותית (AI)</h1>
+      <p>
+        האתר הזה הוא חלק מלימודי ה-AI שלי ומדגים חיבור אמיתי בין ממשק משתמש רספונסיבי בעברית
+        לבין שרת API חי על Cloudflare Workers.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#nuts-demo">בדיקת אגוזים חיה</a>
+        <a class="btn btn-outline" href="#future-agent">הסוכן העתידי</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="future-agent">
+      <h2>הסוכן העתידי</h2>
+      <p class="section-lead">החזון לפרויקט הסופי: סוכן AI חכם לבטיחות מזון ואלרגנים.</p>
+      <div class="agent-card">
+        <p>
+          הסוכן העתידי ינתח תפריטים, רשימות רכיבים ותמונות של מנות, יזהה אלרגנים פוטנציאליים כמו אגוזים,
+          ויספק תשובה ברורה בעברית עם המלצות לתחליפים בטוחים. בתרגיל L09 נבנה הלב הראשון של המערכת:
+          ממשק לקוח מהיר שמדבר עם API עצמאי בענן.
+        </p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>3 הכלים במערכת</h2>
+      <p class="section-lead">הכלים המרכזיים שהסוכן יפעיל בעתיד (אחד כבר חי ופועל).</p>
+      <div class="grid">
+        <article class="card">
+          <span class="status-tag live">פעיל כעת</span>
+          <h3>1. בודק אגוזים במנות</h3>
+          <p>שולח בקשת GET ל-Cloudflare Worker ומחזיר תשובת JSON מובנית עם בדיקה האם המנה מכילה אגוזים.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag planned">בשלב הבא</span>
+          <h3>2. מסכם רכיבים ותגיות</h3>
+          <p>כלי AI שיקרא רשימות רכיבים ארוכות מתוויות מזון וידגיש אלרגנים חשובים בשפה פשוטה.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag planned">בשלב הבא</span>
+          <h3>3. מציע תחליפים בטוחים</h3>
+          <p>מנוע המלצות למציאת גרסה בטוחה יותר למנה — לדוגמה החלפת אגוזי מלך או פיסטוק בזרעים ללא אלרגן.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="nuts-demo">
+      <h2>בדיקה חיה: יש בזה אגוזים?</h2>
+      <p class="section-lead">לחצו על כל אחת מ-3 מנות הדמו כדי לשלוח בקשת <code>fetch</code> חיה ל-Worker.</p>
+      <div class="grid" id="dishes-grid">
+        <article class="card" data-dish="1">
+          <div class="dish-id">GET ?dish=1</div>
+          <h3>סלט ירוק עם אגוזי מלך</h3>
+          <p>עלים ירוקים טריים, ירקות פריכים ותוספת אגוזי מלך קלויים.</p>
+          <button class="btn btn-check" type="button" data-dish-btn="1">יש בזה אגוזים?</button>
+          <div class="result-box" id="result-1" aria-live="polite"></div>
+        </article>
+
+        <article class="card" data-dish="2">
+          <div class="dish-id">GET ?dish=2</div>
+          <h3>שקשוקה ביתית</h3>
+          <p>רוטב עגבניות, פלפלים, תבלינים וביצים טריות במחבת.</p>
+          <button class="btn btn-check" type="button" data-dish-btn="2">יש בזה אגוזים?</button>
+          <div class="result-box" id="result-2" aria-live="polite"></div>
+        </article>
+
+        <article class="card" data-dish="3">
+          <div class="dish-id">GET ?dish=3</div>
+          <h3>בקלאווה פיסטוק ואגוזים</h3>
+          <p>שכבות בצק פילו דקות במילוי פיסטוק ואגוזים בסירופ מתוק.</p>
+          <button class="btn btn-check" type="button" data-dish-btn="3">יש בזה אגוזים?</button>
+          <div class="result-box" id="result-3" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <p class="disclaimer">
+        <strong>שימו לב:</strong> הנתונים באתר הם נתוני דמו לתרגיל לימודי בלבד ואינם מהווים ייעוץ רפואי או תחליף לבדיקת אלרגנים מול המסעדה / היצרן.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>נבנה על ידי בר · AI-Course L09 · שירותים חינמיים בלבד</span>
+      <span>
+        API:
+        <a id="api-link" href="https://l09-nuts-api-bar.tulip-gallimimus.workers.dev/?dish=1" target="_blank" rel="noopener noreferrer">Worker Endpoint</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const WORKER_URL = "https://l09-nuts-api-bar.tulip-gallimimus.workers.dev";
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function checkDish(dishId, button) {
+      const box = document.getElementById(`result-${dishId}`);
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "בודק...";
+      box.className = "result-box show";
+      box.textContent = "שולח בקשה ל-Cloudflare Worker...";
+
+      try {
+        const response = await fetch(`${WORKER_URL}/?dish=${encodeURIComponent(dishId)}`, {
+          method: "GET",
+          headers: { "Accept": "application/json" }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || `HTTP ${response.status}`);
+        }
+
+        const stateClass = data.nuts ? "nuts" : "no-nuts";
+        const badgeText = data.nuts ? "מכיל אגוזים" : "ללא אגוזים";
+
+        box.className = `result-box show ${stateClass}`;
+        box.innerHTML =
+          `<div class="result-title">${escapeHtml(badgeText)}: ${escapeHtml(data.answer)}</div>` +
+          `<div>מנה: ${escapeHtml(data.dish)}</div>` +
+          `<pre class="result-json">${escapeHtml(JSON.stringify(data, null, 2))}</pre>`;
+      } catch (err) {
+        box.className = "result-box show error";
+        box.innerHTML =
+          `<div class="result-title">שגיאה בקריאה ל-API</div>` +
+          `<div>${escapeHtml(err.message)}</div>`;
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    document.querySelectorAll("[data-dish-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        checkDish(btn.getAttribute("data-dish-btn"), btn);
+      });
+    });
+
+    const apiLink = document.getElementById("api-link");
+    if (apiLink) {
+      apiLink.href = `${WORKER_URL}/?dish=1`;
+    }
+  </script>
+</body>
+</html>

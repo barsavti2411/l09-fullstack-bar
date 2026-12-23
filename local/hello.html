@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Localhost Tunnel Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #172554, #090d16 65%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #e0f2fe;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .clock-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    #clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.06em;
+    }
+    #date {
+      margin-top: 0.4rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .meta {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">LIVE • 127.0.0.1:8080</div>
+    <h1>You are now inside my laptop</h1>
+    <p>Served locally from Bar's machine through a temporary Cloudflare Quick Tunnel.</p>
+    <div class="clock-box">
+      <div id="clock">--:--:--</div>
+      <div id="date">Loading local time…</div>
+    </div>
+    <div class="meta">Close the tunnel process to immediately revoke public access.</div>
+  </main>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("en-GB", { hour12: false });
+      document.getElementById("date").textContent = now.toLocaleDateString("en-GB", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
